@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Рецепты</title>
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__inner">
+        <div>
+          <h1 class="title">Рецепты</h1>
+          <div class="subtitle">Создавайте, удаляйте и храните рецепты на телефоне</div>
+        </div>
+        <button id="installBtn" class="btn btn--ghost" type="button" hidden>Установить</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2 class="sectionTitle">Новый рецепт</h2>
+        <label class="label" for="recipeText">Текст рецепта</label>
+        <textarea id="recipeText" class="textarea" rows="8" placeholder="Например:
+Борщ
+Ингредиенты: ...
+Шаги: ..."></textarea>
+        <div class="row">
+          <button id="addBtn" class="btn" type="button">Сохранить</button>
+          <button id="clearBtn" class="btn btn--ghost" type="button">Очистить</button>
+          <button id="cancelEditBtn" class="btn btn--ghost" type="button" hidden>Отмена редактирования</button>
+        </div>
+        <div id="formError" class="error" role="alert" hidden></div>
+      </section>
+
+      <section class="card">
+        <div class="row row--space">
+          <h2 class="sectionTitle">Мои рецепты</h2>
+          <div class="meta"><span id="count"></span></div>
+        </div>
+
+        <div class="row">
+          <input id="search" class="input" type="search" placeholder="Поиск по тексту..." />
+          <button id="clearAllBtn" class="btn btn--danger" type="button">Удалить все</button>
+        </div>
+
+        <div id="empty" class="empty" hidden>
+          Здесь пока нет рецептов.
+        </div>
+
+        <ul id="list" class="list" aria-label="Список рецептов"></ul>
+      </section>
+
+      <footer class="footer">
+        Данные хранятся на устройстве (localStorage) и сохраняются после перезапуска.
+      </footer>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
